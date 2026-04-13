@@ -49,38 +49,39 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* 金尉出版社品牌色系 */
+  --background: #faf6ed;           /* cream */
+  --foreground: #3a2e1a;           /* dark */
+  --card: #ffffff;
+  --card-foreground: #3a2e1a;
+  --popover: #ffffff;
+  --popover-foreground: #3a2e1a;
+  --primary: #b8860b;              /* gold */
+  --primary-foreground: #ffffff;
+  --secondary: #f5e6b8;            /* light gold */
+  --secondary-foreground: #3a2e1a;
+  --muted: #f0ebe0;
+  --muted-foreground: #6b5d4a;
+  --accent: #f5e6b8;
+  --accent-foreground: #3a2e1a;
+  --destructive: #b22234;          /* red */
+  --border: #e0d5c0;
+  --input: #e0d5c0;
+  --ring: #b8860b;
+  --chart-1: #b8860b;              /* gold */
+  --chart-2: #b22234;              /* red */
+  --chart-3: #d4a517;              /* light gold */
+  --chart-4: #16a34a;              /* green */
+  --chart-5: #2563eb;              /* blue */
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #3a2e1a;              /* dark */
+  --sidebar-foreground: #faf6ed;
+  --sidebar-primary: #b8860b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4a3e2a;
+  --sidebar-accent-foreground: #faf6ed;
+  --sidebar-border: #4a3e2a;
+  --sidebar-ring: #b8860b;
 }
 
 .dark {
