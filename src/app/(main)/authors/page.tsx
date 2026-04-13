@@ -1,10 +1,24 @@
-export default function AuthorsPage() {
+import { createClient } from "@/lib/supabase/server";
+import { AuthorsClient } from "./authors-client";
+
+export default async function AuthorsPage() {
+  const supabase = await createClient();
+
+  const { data: profile } = await supabase.auth.getUser().then(async ({ data: { user } }) => {
+    if (!user) return { data: null };
+    return supabase.from("profiles").select("role").eq("id", user.id).single();
+  });
+
+  const { data: authors } = await supabase
+    .from("authors")
+    .select("author_id, name, author_type, primary_platform, yt_subscribers, ig_followers, fb_followers, previous_book_count, authority_score, notes, snapshot_date")
+    .eq("is_deleted", false)
+    .order("name");
+
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">作者管理</h1>
-      </div>
-      <p className="text-muted-foreground">作者列表將在連接 Supabase 後載入。</p>
-    </div>
+    <AuthorsClient
+      authors={authors || []}
+      userRole={profile?.role || "pending"}
+    />
   );
 }

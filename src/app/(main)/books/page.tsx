@@ -1,10 +1,41 @@
-export default function BooksPage() {
+import { createClient } from "@/lib/supabase/server";
+import { BooksClient } from "./books-client";
+
+export default async function BooksPage() {
+  const supabase = await createClient();
+
+  const { data: profile } = await supabase.auth.getUser().then(async ({ data: { user } }) => {
+    if (!user) return { data: null };
+    return supabase.from("profiles").select("role").eq("id", user.id).single();
+  });
+
+  const { data: books } = await supabase
+    .from("books")
+    .select(`
+      book_id,
+      product_id,
+      title,
+      category,
+      subcategory,
+      price_ntd,
+      page_count,
+      format,
+      publish_date,
+      first_print_run,
+      author_type_at_publish,
+      is_sequel,
+      nth_book,
+      notes,
+      author_id,
+      authors ( name, author_type )
+    `)
+    .eq("is_deleted", false)
+    .order("publish_date", { ascending: false });
+
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-foreground">書籍管理</h1>
-      </div>
-      <p className="text-muted-foreground">書籍列表將在連接 Supabase 後載入。</p>
-    </div>
+    <BooksClient
+      books={books || []}
+      userRole={profile?.role || "pending"}
+    />
   );
 }
